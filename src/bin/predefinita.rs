@@ -8,6 +8,7 @@ fn main() {
     #[link(name = "CoreServices", kind = "framework")]
     unsafe extern "C" {
         fn LSSetDefaultRoleHandlerForContentType(tipo: *const NSString, ruoli: u32, app: *const NSString) -> i32;
+        fn LSCopyDefaultRoleHandlerForContentType(tipo: *const NSString, ruoli: u32) -> *mut NSString;
     }
     /// Tutti i ruoli: aprire, mostrare, modificare.
     const TUTTI: u32 = 0xFFFF_FFFF;
@@ -16,6 +17,16 @@ fn main() {
     if a.len() < 2 {
         eprintln!("uso: predefinita ID.DELL.APP TIPO...");
         std::process::exit(2);
+    }
+    // `predefinita --chi TIPO...`: quale app li apre adesso.
+    if a[0] == "--chi" {
+        for tipo in &a[1..] {
+            let t = NSString::from_str(tipo);
+            let chi = unsafe { LSCopyDefaultRoleHandlerForContentType(&*t, TUTTI) };
+            let chi = unsafe { objc2::rc::Retained::from_raw(chi) }.map_or("(nessuna)".to_string(), |s| s.to_string());
+            println!("{tipo} → {chi}");
+        }
+        return;
     }
     let app = NSString::from_str(&a[0]);
     let mut errori = 0;
