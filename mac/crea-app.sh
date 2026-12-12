@@ -24,9 +24,11 @@ rm -rf "$LAVORO" && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "target/release/$NOME" "$APP/Contents/MacOS/$NOME"
 for r in ${RISORSE:-}; do cp -R "$r" "$APP/Contents/Resources/"; done
 
-# L'icona: l'SVG disegnato da Quick Look, poi tutte le misure che chiede macOS.
-qlmanage -t -s 1024 -o "$LAVORO" "$ICONA" >/dev/null 2>&1
-GRANDE="$LAVORO/$(basename "$ICONA").png"
+# L'icona: l'SVG disegnato a 1024 punti da svg-png (di rustbox), poi tutte le misure che chiede macOS.
+RUSTBOX="$(cd "$(dirname "$0")/.." && pwd)"
+cargo build --release --quiet --bin svg-png --manifest-path "$RUSTBOX/Cargo.toml" --target-dir "$PROGETTO/target/rustbox"
+GRANDE="$LAVORO/icona.png"
+"$PROGETTO/target/rustbox/release/svg-png" "$ICONA" "$GRANDE" 1024
 SET="$LAVORO/$NOME.iconset"; mkdir -p "$SET"
 for n in 16 32 128 256 512; do
   sips -z $n $n "$GRANDE" --out "$SET/icon_${n}x${n}.png" >/dev/null

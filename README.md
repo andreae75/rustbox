@@ -20,7 +20,8 @@ Questa libreria raccoglie il contorno, per non riscriverlo ogni volta.
     file e cartelle, le altre app di Rustbox;
   - `mac/crea-app.sh`: crea l'app (`.app` con icona, tipi di file e firma locale) di un
     programma, dalla sua cartella, leggendo `macos/app.conf`, e la mette in
-    `~/Applications/Rustbox`.
+    `~/Applications/Rustbox`. L'icona la disegna `svg-png` (in `src/bin`), che trasforma
+    l'SVG del programma in un PNG da 1024 punti su fondo trasparente con AppKit.
 
 ## Usarla
 

@@ -202,3 +202,37 @@ pub fn avvia(
 pub fn principale() -> MainThreadMarker {
     MainThreadMarker::new().expect("solo dal thread principale")
 }
+
+/// `v` larga quanto `altra` (per le righe di una pila in colonna, che altrimenti restano strette).
+pub fn stessa_larghezza(v: &NSView, altra: &NSView) {
+    v.widthAnchor().constraintEqualToAnchor(&altra.widthAnchor()).setActive(true);
+}
+
+/// Una vista che scorre in verticale, con dentro una pila in colonna che parte dall'alto
+/// ed è larga quanto lo spazio visibile. Si riempie la pila; lo scorrimento va nella finestra.
+pub fn scorrevole(mtm: MainThreadMarker, spazio: f64) -> (Retained<objc2_app_kit::NSScrollView>, Retained<NSStackView>) {
+    let s = objc2_app_kit::NSScrollView::new(mtm);
+    s.setHasVerticalScroller(true);
+    s.setAutohidesScrollers(true);
+    s.setDrawsBackground(false);
+    let foglio = super::Ribaltata::new(mtm);
+    foglio.setTranslatesAutoresizingMaskIntoConstraints(false);
+    s.setDocumentView(Some(&foglio));
+    let clip = s.contentView();
+    foglio.leadingAnchor().constraintEqualToAnchor(&clip.leadingAnchor()).setActive(true);
+    foglio.trailingAnchor().constraintEqualToAnchor(&clip.trailingAnchor()).setActive(true);
+    foglio.topAnchor().constraintEqualToAnchor(&clip.topAnchor()).setActive(true);
+    let p = pila(mtm, true, spazio);
+    p.setAlignment(objc2_app_kit::NSLayoutAttribute::Leading);
+    aggancia(&p, &foglio, NSEdgeInsets { top: 0.0, left: 0.0, bottom: 0.0, right: 0.0 });
+    s.setContentHuggingPriority_forOrientation(1.0, NSLayoutConstraintOrientation::Vertical);
+    (s, p)
+}
+
+/// L'etichetta di un controllo o di una voce di menu che ha chiamato un comando (`tag()`).
+pub fn etichetta_di(mittente: Option<&objc2::runtime::AnyObject>) -> isize {
+    match mittente {
+        Some(m) => unsafe { objc2::msg_send![m, tag] },
+        None => 0,
+    }
+}
