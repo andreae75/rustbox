@@ -22,6 +22,8 @@ Questa libreria raccoglie il contorno, per non riscriverlo ogni volta.
     programma, dalla sua cartella, leggendo `macos/app.conf`, e la mette in
     `~/Applications/Rustbox`. L'icona la disegna `svg-png` (in `src/bin`), che trasforma
     l'SVG del programma in un PNG da 1024 punti su fondo trasparente con AppKit.
+  - `predefinita ID.DELL.APP TIPO...` (in `src/bin`): fa aprire al Finder quei tipi di file
+    con quell'app, come «Usa sempre» in «Apri con».
 
 ## Usarla
 
