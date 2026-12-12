@@ -1,0 +1,14 @@
+[package]
+name = "rustbox"
+version = "0.1.0"
+edition = "2024"
+description = "La parte comune dei programmi di Rustbox: per ora le finestre native del Mac"
+license = "MIT"
+authors = ["andreae75"]
+repository = "https://github.com/andreae75/rustbox"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+dispatch2 = "0.3"
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
