@@ -36,6 +36,17 @@ pub fn file_di(cartella: &str) -> PathBuf {
         .join("impostazioni.ini")
 }
 
+/// Le impostazioni comuni a tutti i programmi: `rustbox/impostazioni.ini`, gruppo `[Rustbox]`.
+pub fn comuni() -> Ini {
+    Ini::di("rustbox", "Rustbox")
+}
+
+/// La lingua scelta per tutta la raccolta (nella Plancia); `None` se è `auto` o manca,
+/// e allora vale quella del sistema.
+pub fn lingua_comune() -> Option<crate::Lingua> {
+    comuni().leggi("lingua").and_then(crate::Lingua::da_codice)
+}
+
 /// Un file `.ini` aperto su un gruppo.
 pub struct Ini {
     percorso: PathBuf,

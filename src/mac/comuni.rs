@@ -17,9 +17,10 @@ pub fn ns(s: &str) -> Retained<NSString> {
 }
 
 /// La lingua dell'interfaccia: la variabile `variabile` (es. `PORTOLANO_LINGUA=de`) se c'è,
-/// poi le lingue preferite del Mac, in ordine.
+/// poi la lingua comune di Rustbox (scelta nella Plancia), poi le lingue preferite del Mac.
 pub fn lingua_del_mac(variabile: &str) -> Lingua {
     let mut preferite: Vec<String> = std::env::var(variabile).into_iter().collect();
+    preferite.extend(crate::impostazioni::lingua_comune().map(|l| l.codice().to_string()));
     preferite.extend(NSLocale::preferredLanguages().iter().map(|l| l.to_string()));
     Lingua::scegli(&preferite)
 }
