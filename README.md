@@ -41,12 +41,13 @@ These are the rules every Rustbox program follows.
 
 | | Program | What it does | Windows | Linux | macOS | Source |
 |---|---|---|---|---|---|---|
-| <img src="plancia/icone/plancia.png" width="32"> | **Plancia** | The control panel: settings for every program | ✓ | planned | planned | here |
+| <img src="plancia/icone/plancia.png" width="32"> | **Plancia** | The control panel: settings for every program | ✓ | planned | ✓ | here (Windows), [andreae75/plancia](https://github.com/andreae75/plancia) (macOS) |
 | <img src="plancia/icone/ferry.png" width="32"> | **Ferry** | Copies and moves files with a real queue, pause and resume, and a speed graph | ✓ | ✓ | in progress | [andreae75/ferry](https://github.com/andreae75/ferry) |
 | <img src="plancia/icone/rustabile.png" width="32"> | **Rustabile** | A mini music player, with internet radio | ✓ | ✓ | in progress | [andreae75/rustabile](https://github.com/andreae75/rustabile) |
-| <img src="plancia/icone/portolano.png" width="32"> | **Portolano** | Shows Markdown documents laid out like a book, with [Typst](https://typst.app) | ✓ | planned | planned | private for now |
-| <img src="plancia/icone/retino.png" width="32"> | **Retino** | A comic reader for CBZ/CBR files and image folders | ✓ | planned | planned | private for now |
-| <img src="plancia/icone/pescatore.png" width="32"> | **Pescatore** | Downloads image galleries from a few websites; waits in the system tray and offers to fetch a link you copy | ✓ | planned | planned | private for now |
+| <img src="plancia/icone/rusttop.png" width="32"> | **Rusttop** | A simple task manager: processes, CPU and memory graphs | — | ✓ | — | [andreae75/rusttop](https://github.com/andreae75/rusttop) |
+| <img src="plancia/icone/portolano.png" width="32"> | **Portolano** | Shows Markdown documents laid out like a book, with [Typst](https://typst.app) | ✓ | planned | planned | [andreae75/portolano](https://github.com/andreae75/portolano) |
+| <img src="plancia/icone/retino.png" width="32"> | **Retino** | A comic reader for CBZ/CBR files and image folders | ✓ | planned | planned | [andreae75/retino](https://github.com/andreae75/retino) |
+| <img src="plancia/icone/pescatore.png" width="32"> | **Pescatore** | Downloads image galleries from a few websites; waits in the system tray and offers to fetch a link you copy | ✓ | ✓ | planned | [andreae75/pescatore](https://github.com/andreae75/pescatore) |
 
 A PDF viewer is next.
 
