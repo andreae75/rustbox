@@ -5,6 +5,7 @@
 //! con le icone SF Symbols, il Finder e le altre app. Ogni programma tiene il suo nucleo
 //! (quello che fa) e usa questa libreria per il contorno.
 
+pub mod impostazioni;
 #[cfg(target_os = "macos")]
 pub mod mac;
 

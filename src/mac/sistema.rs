@@ -83,3 +83,19 @@ pub fn scegli_file(mtm: MainThreadMarker, messaggio: &str, estensioni: &[&str]) 
     }
     p.URL()?.path().map(|s| PathBuf::from(s.to_string()))
 }
+
+/// Apre (o porta davanti, se è già aperta) un'altra app di Rustbox; `false` se non si trova.
+pub fn apri_app_di_rustbox(nome: &str) -> bool {
+    match app_di_rustbox(nome) {
+        Some(app) => Command::new("open").arg("-a").arg(app).spawn().is_ok(),
+        None => false,
+    }
+}
+
+/// Se un'app con questo identificativo (`io.github.andreae75.rustabile`) è aperta adesso.
+pub fn app_aperta(id: &str) -> bool {
+    NSWorkspace::sharedWorkspace()
+        .runningApplications()
+        .iter()
+        .any(|a| a.bundleIdentifier().is_some_and(|b| b.to_string() == id))
+}
