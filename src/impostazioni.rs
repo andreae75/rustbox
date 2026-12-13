@@ -47,6 +47,12 @@ pub fn lingua_comune() -> Option<crate::Lingua> {
     comuni().leggi("lingua").and_then(crate::Lingua::da_codice)
 }
 
+/// «Solo una copia aperta» per un programma: la sua scelta (`true`/`false` nel suo file),
+/// o, se manca o è `generale`, quella comune, che di base è sì.
+pub fn una_copia(programma: &Ini) -> bool {
+    programma.sì_o_no("una_copia", comuni().sì_o_no("una_copia", true))
+}
+
 /// Un file `.ini` aperto su un gruppo.
 pub struct Ini {
     percorso: PathBuf,
