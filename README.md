@@ -45,10 +45,9 @@ These are the rules every Rustbox program follows.
 | <img src="docs/icone/rustabile.png" width="32"> | **Rustabile** | A mini music player, with internet radio | ✓ | ✓ | in progress | [andreae75/rustabile](https://github.com/andreae75/rustabile) |
 | <img src="docs/icone/rusttop.png" width="32"> | **Rusttop** | A simple task manager: processes, CPU and memory graphs | — | ✓ | — | [andreae75/rusttop](https://github.com/andreae75/rusttop) |
 | <img src="docs/icone/portolano.png" width="32"> | **Portolano** | Shows Markdown documents laid out like a book, with [Typst](https://typst.app) | ✓ | planned | planned | [andreae75/portolano](https://github.com/andreae75/portolano) |
+| <img src="docs/icone/cannocchiale.png" width="32"> | **Cannocchiale** | A simple PDF viewer, drawn in pure Rust by [hayro](https://github.com/LaurenzV/hayro) | ✓ | planned | planned | [andreae75/cannocchiale](https://github.com/andreae75/cannocchiale) |
 | <img src="docs/icone/retino.png" width="32"> | **Retino** | A comic reader for CBZ/CBR files and image folders | ✓ | planned | planned | [andreae75/retino](https://github.com/andreae75/retino) |
 | <img src="docs/icone/pescatore.png" width="32"> | **Pescatore** | Downloads image galleries from a few websites; waits in the system tray and offers to fetch a link you copy | ✓ | ✓ | planned | [andreae75/pescatore](https://github.com/andreae75/pescatore) |
-
-A PDF viewer is next.
 
 ## The `rustbox` library
 
