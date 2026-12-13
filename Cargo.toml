@@ -7,9 +7,6 @@ license = "MIT"
 authors = ["andreae75"]
 repository = "https://github.com/andreae75/rustbox"
 
-[workspace]
-members = ["plancia"]
-
 [dependencies]
 sys-locale = "0.3"
 

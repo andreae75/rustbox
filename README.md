@@ -1,14 +1,13 @@
-<p align="center"><img src="plancia/icone/plancia.png" width="96" alt="The Rustbox gear with a ship's wheel"></p>
+<p align="center"><img src="docs/icone/plancia.png" width="96" alt="The Rustbox gear with a ship's wheel"></p>
 
 # Rustbox
 
 A small family of desktop programs written in Rust. Each one does a single job, does it
 well, and looks like it belongs with the others. This repository holds what they share:
 
-- **`rustbox`**, the library: settings files, interface language, "only one copy open",
-  native macOS windows, and opening the control panel;
-- **Plancia** (Italian for a ship's *bridge*), the control panel where the programs'
-  settings live.
+**`rustbox`**, the library: settings files, interface language, "only one copy open",
+native macOS windows, and opening the control panel. The control panel itself,
+**Plancia** (Italian for a ship's *bridge*), has [its own repository](https://github.com/andreae75/plancia).
 
 <p align="center">
   <img src="docs/plancia.png" width="640"
@@ -41,13 +40,13 @@ These are the rules every Rustbox program follows.
 
 | | Program | What it does | Windows | Linux | macOS | Source |
 |---|---|---|---|---|---|---|
-| <img src="plancia/icone/plancia.png" width="32"> | **Plancia** | The control panel: settings for every program | ✓ | planned | ✓ | here (Windows), [andreae75/plancia](https://github.com/andreae75/plancia) (macOS) |
-| <img src="plancia/icone/ferry.png" width="32"> | **Ferry** | Copies and moves files with a real queue, pause and resume, and a speed graph | ✓ | ✓ | in progress | [andreae75/ferry](https://github.com/andreae75/ferry) |
-| <img src="plancia/icone/rustabile.png" width="32"> | **Rustabile** | A mini music player, with internet radio | ✓ | ✓ | in progress | [andreae75/rustabile](https://github.com/andreae75/rustabile) |
-| <img src="plancia/icone/rusttop.png" width="32"> | **Rusttop** | A simple task manager: processes, CPU and memory graphs | — | ✓ | — | [andreae75/rusttop](https://github.com/andreae75/rusttop) |
-| <img src="plancia/icone/portolano.png" width="32"> | **Portolano** | Shows Markdown documents laid out like a book, with [Typst](https://typst.app) | ✓ | planned | planned | [andreae75/portolano](https://github.com/andreae75/portolano) |
-| <img src="plancia/icone/retino.png" width="32"> | **Retino** | A comic reader for CBZ/CBR files and image folders | ✓ | planned | planned | [andreae75/retino](https://github.com/andreae75/retino) |
-| <img src="plancia/icone/pescatore.png" width="32"> | **Pescatore** | Downloads image galleries from a few websites; waits in the system tray and offers to fetch a link you copy | ✓ | ✓ | planned | [andreae75/pescatore](https://github.com/andreae75/pescatore) |
+| <img src="docs/icone/plancia.png" width="32"> | **Plancia** | The control panel: settings for every program | ✓ | planned | ✓ | [andreae75/plancia](https://github.com/andreae75/plancia) |
+| <img src="docs/icone/ferry.png" width="32"> | **Ferry** | Copies and moves files with a real queue, pause and resume, and a speed graph | ✓ | ✓ | in progress | [andreae75/ferry](https://github.com/andreae75/ferry) |
+| <img src="docs/icone/rustabile.png" width="32"> | **Rustabile** | A mini music player, with internet radio | ✓ | ✓ | in progress | [andreae75/rustabile](https://github.com/andreae75/rustabile) |
+| <img src="docs/icone/rusttop.png" width="32"> | **Rusttop** | A simple task manager: processes, CPU and memory graphs | — | ✓ | — | [andreae75/rusttop](https://github.com/andreae75/rusttop) |
+| <img src="docs/icone/portolano.png" width="32"> | **Portolano** | Shows Markdown documents laid out like a book, with [Typst](https://typst.app) | ✓ | planned | planned | [andreae75/portolano](https://github.com/andreae75/portolano) |
+| <img src="docs/icone/retino.png" width="32"> | **Retino** | A comic reader for CBZ/CBR files and image folders | ✓ | planned | planned | [andreae75/retino](https://github.com/andreae75/retino) |
+| <img src="docs/icone/pescatore.png" width="32"> | **Pescatore** | Downloads image galleries from a few websites; waits in the system tray and offers to fetch a link you copy | ✓ | ✓ | planned | [andreae75/pescatore](https://github.com/andreae75/pescatore) |
 
 A PDF viewer is next.
 
@@ -113,15 +112,7 @@ pagina=a4          ; a4, us-letter or a5
 Plancia writes them; each program reads its own when it starts. A missing entry means the
 program's default.
 
-## Building
-
-```
-cargo build --release -p plancia
-```
-
-On Windows this builds a single `Plancia.exe`, which uses the Windows App Runtime that is
-already installed. Put it in the same folder as the other programs (for example
-`C:\Bin\Rustbox`): that is where their gear icon looks for it.
+## Using it
 
 A program uses the library through Git:
 
